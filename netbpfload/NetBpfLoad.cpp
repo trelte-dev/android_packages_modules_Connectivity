@@ -289,6 +289,12 @@ int main(int argc, char** argv, char * const envp[]) {
         return 1;
     }
 
+    if (!android::bpf::isAtLeastKernelVersion(4, 9, 0)) {
+        ALOGW("Legacy kernel without eBPF, skipping BPF program loading");
+        android::base::SetProperty("bpf.progs_loaded", "1");
+        return 0;
+    }
+
     if (isAtLeastT && !android::bpf::isAtLeastKernelVersion(4, 9, 0)) {
         ALOGE("Android T requires kernel 4.9.");
         failed = true;

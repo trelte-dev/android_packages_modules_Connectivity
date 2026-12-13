@@ -165,6 +165,7 @@ Status BpfHandler::init(const char* cg2_path) {
     // Make sure BPF programs are loaded before doing anything
     android::bpf::waitForProgsLoaded();
     ALOGI("BPF programs are loaded");
+    if (!bpf::isAtLeastKernelVersion(4, 9, 0)) return netdutils::status::ok;
 
     RETURN_IF_NOT_OK(initPrograms(cg2_path));
     RETURN_IF_NOT_OK(initMaps());
